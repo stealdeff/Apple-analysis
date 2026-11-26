@@ -1,0 +1,38 @@
+# Databricks notebook source
+# MAGIC %run "./loader_factory"
+
+# COMMAND ----------
+
+class AbstractLoader:
+  def __init__(self,TransformedDF):
+    self.TransformedDF = TransformedDF
+  def sink(self):
+      pass
+class AirPodsAfterIphoneLoader(AbstractLoader):
+  def sink(self):
+    get_sink_source(
+    sink_type="dbfs",
+    df=self.TransformedDF,
+    path="/Volumes/workspace/default/my_volume/output/airpodsAfterIphone",
+    method="overwrite",
+    params=None
+).load_df()
+class OnlyAirpodsAndIphoneLoader(AbstractLoader):
+  def sink(self):
+    params={
+      "partitionByColumns": ["location"]
+    }
+    get_sink_source(
+    sink_type="dbfs_with_partition",
+    df=self.TransformedDF,
+    path="/Volumes/workspace/default/my_volume/output/airpodsOnlyIphone",
+    method="overwrite",
+    params=params
+).load_df()
+    get_sink_source(
+    sink_type="delta",
+    df=self.TransformedDF,
+    path="default.onlyAirPodsAndIphone",
+    method="overwrite",
+    params=None
+).load_df()
