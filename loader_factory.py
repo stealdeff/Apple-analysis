@@ -1,4 +1,9 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
+# DBTITLE 1,DataSink classes
 class DataSink:
     # Абстрактный класс
     def __init__(self, df,path,method,params=None):
@@ -17,7 +22,7 @@ class LoadToDBFS(DataSink):
 class LoadToDBFSWithPartition(DataSink):
     def load_df(self):
         partitionByColumns = self.params.get("partitionByColumns")
-          self.df.write.mode(self.method).option("overwriteSchema", "true").partitionBy(*partitionByColumns).save(self.path)
+        self.df.write.mode(self.method).option("overwriteSchema", "true").partitionBy(*partitionByColumns).save(self.path)
 class LoadToDeltaTable(DataSink):
     def load_df(self):
         self.df.write.format("delta").mode(self.method).option("overwriteSchema", "true").saveAsTable(self.path)

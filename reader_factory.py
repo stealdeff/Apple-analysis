@@ -50,4 +50,5 @@ df_transaction.show()
 
 # COMMAND ----------
 
-# MAGIC %run "/Workspace/Users/tyrechr@gmail.com/AppleAnalysis/transform"
+# DBTITLE 1,%run transform
+# MAGIC %run "/Workspace/Users/tyrechr@gmail.com/Apple-analysis/transform"

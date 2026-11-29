@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %run "./loader_factory"
 
 # COMMAND ----------
@@ -33,6 +37,26 @@ class OnlyAirpodsAndIphoneLoader(AbstractLoader):
     sink_type="delta",
     df=self.TransformedDF,
     path="default.onlyAirPodsAndIphone",
+    method="overwrite",
+    params=None
+).load_df()
+    
+class AvgTimeBuyingIphoneAndAirPodsLoader(AbstractLoader):
+  def sink(self):
+    params={
+      "partitionByColumns": ["customer_id"]
+    }
+    get_sink_source(
+    sink_type="dbfs_with_partition",
+    df=self.TransformedDF,
+    path="/Volumes/workspace/default/my_volume/output/avg_ttime_between_purchase",
+    method="overwrite",
+    params=params
+).load_df()
+    get_sink_source(
+    sink_type="delta",
+    df=self.TransformedDF,
+    path="default.avg_ttime_between_purchase",
     method="overwrite",
     params=None
 ).load_df()
