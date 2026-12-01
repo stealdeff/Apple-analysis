@@ -60,3 +60,13 @@ class AvgTimeBuyingIphoneAndAirPodsLoader(AbstractLoader):
     method="overwrite",
     params=None
 ).load_df()
+
+class Top3SellingProductsLoader(AbstractLoader):
+  def sink(self):
+    get_sink_source(
+    sink_type="dbfs",
+    df=self.TransformedDF,
+    path="/Volumes/workspace/default/my_volume/output/top3_selling_products",
+    method="overwrite",
+    params=None
+).load_df()
